@@ -24,15 +24,10 @@ public class GalleristCarEntity extends BaseEntity {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "gallerist_id", nullable = false)
-    private GalleristEntity gallerist;
+    private GalleristEntity galleristEntity;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "car_id", nullable = false)
-    private CarEntity car;
+    private CarEntity carEntity;
 
-    @Column(name = "price")
-    private BigDecimal price;
-
-    @Column(name = "date_added")
-    private LocalDate dateAdded;
 }

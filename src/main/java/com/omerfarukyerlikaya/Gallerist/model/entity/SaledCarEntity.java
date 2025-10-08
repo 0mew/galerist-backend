@@ -20,14 +20,14 @@ public class SaledCarEntity extends BaseEntity {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "gallerist_id", nullable = false)
-    private  GalleristEntity gallerist;
+    private  GalleristEntity galleristEntity;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "customer_id", nullable = false)
-    private CustomerEntity customer;
+    private CustomerEntity customerEntity;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "car_id", nullable = false)
-    private CarEntity car;
+    private CarEntity carEntity;
 
 }
