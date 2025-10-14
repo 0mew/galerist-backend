@@ -15,9 +15,7 @@ import lombok.*;
 @Table(name="user")
 public class UserEntity extends BaseEntity {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     @Column(name = "first_name", nullable = false)
     private String firstName;

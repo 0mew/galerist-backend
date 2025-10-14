@@ -15,9 +15,6 @@ import java.time.LocalDate;
 @AllArgsConstructor
 @Table(name="customer")
 public class CustomerEntity extends BaseEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
 
     @Column(name = "first_name")
     private String firstName;

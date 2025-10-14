@@ -16,9 +16,7 @@ import java.util.Date;
 @Table(name = "refresh_token")
 public class RefreshTokenEntity extends BaseEntity {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long Id;
+
 
     @Column(name = "refresh_token")
     private String refreshToken;

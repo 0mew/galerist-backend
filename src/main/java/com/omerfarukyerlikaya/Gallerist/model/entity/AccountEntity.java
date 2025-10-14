@@ -18,9 +18,7 @@ import java.math.BigDecimal;
 public class AccountEntity extends BaseEntity {
 
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
     @Column(name = "account_no")
     private String accountNo;
     @Column(name = "iban")

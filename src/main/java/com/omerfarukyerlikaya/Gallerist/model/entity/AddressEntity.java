@@ -13,9 +13,7 @@ import lombok.*;
 @Table(name = "address")
 public class AddressEntity extends BaseEntity {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
     @Column(name = "city")
     private String city;
     @Column(name = "district")

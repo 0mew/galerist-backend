@@ -17,9 +17,7 @@ import java.math.BigDecimal;
 @Table(name = "car")
 public class CarEntity extends BaseEntity {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
 
     @Column(name = "plaka")
     private String plaka;
