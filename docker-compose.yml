@@ -1,0 +1,42 @@
+services:
+  app:
+    build: .
+    container_name: gallerist-backend
+    ports:
+      - "8080:8080"
+    environment:
+      - DB_URL=jdbc:postgresql://db:5432/postgres
+      - DB_USERNAME=postgres
+      - DB_PASSWORD=1234
+      - DB_SCHEMA=gallerist
+      - JWT_SECRET=13b0844b382c9ed040a15790abfb13d0
+      - DDL_AUTO=update
+    depends_on:
+        db:
+          condition: service_healthy
+    networks:
+      - gallerist-network
+
+  db:
+    image: postgres:15-alpine
+    container_name: gallerist-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 1234
+      POSTGRES_DB: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - gallerist-network
+    healthcheck:
+        test: ["CMD-SHELL", "pg_isready -U postgres"]
+        interval: 5s
+        timeout: 5s
+        retries: 5
+volumes:
+  pgdata:
+
+networks:
+  gallerist-network:
